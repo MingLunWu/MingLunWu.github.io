@@ -30,9 +30,16 @@ The current workflow is:
 
 ## Customization
 
-Site-specific style customizations should live in `static/css/custom.css`.
+Site-specific styles live in `assets/css/custom.css`. The local `layouts/partials/head.html`
+uses Hugo Pipes (`resources.Get | minify | fingerprint`) to publish compressed CSS with a
+content hash in its filename. Edit the source file; do not edit or commit generated CSS.
+Google Fonts is linked directly from the head rather than imported by the CSS.
 
-The theme loads extra styles through `params.custom_css` in `config.toml`, so prefer changing files in this repository instead of editing the theme submodule directly.
+`params.custom_css` remains available for extra static or external stylesheets. Do not add
+`css/custom.css` there: that path now resolves to the theme's legacy WordPress stylesheet.
+The unused `zanshang.css` link has been removed; the theme submodule remains unchanged.
+
+After building, verify stylesheet references with `python3 tests/check_styles.py public`.
 
 Article-page structure customizations should live in `layouts/_default/single.html` and local partials in `layouts/partials/`.
 
