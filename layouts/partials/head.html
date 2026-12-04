@@ -82,13 +82,13 @@
     <script src="{{ "js/jquery.min.js" | relURL }}"></script>
 
     <!-- Bootstrap Core JavaScript -->
-    <script src="{{ "js/bootstrap.min.js" | relURL }}"></script>
+    <script defer src="{{ "js/bootstrap.min.js" | relURL }}"></script>
 
     <!-- Hux Theme JavaScript -->
-    <script src="{{ "js/hux-blog.min.js" | relURL }}"></script>
+    <script defer src="{{ "js/hux-blog.min.js" | relURL }}"></script>
 
     <!-- lazy load image JavaScript -->
-    <script src="{{ "js/lazysizes.min.js" | relURL }}"></script>
+    <script defer src="{{ "js/lazysizes.min.js" | relURL }}"></script>
 
     <!-- Custom JS -->
     {{ range (index .Site.Params "custom_js") }}
