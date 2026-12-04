@@ -1,0 +1,27 @@
+{{- $url := urls.Parse .Destination -}}
+{{- $dimensions := false -}}
+{{- $local := or (not $url.Host) (eq $url.Host (urls.Parse .Page.Site.BaseURL).Host) -}}
+{{/* shortcut: 尺寸僅處理 JPEG/PNG/GIF；升級 Hugo 圖片處理流程時再擴充格式。 */}}
+{{- if $local -}}
+  {{- with .Page.Resources.GetMatch (strings.TrimPrefix "./" $url.Path) -}}
+    {{- if in (slice "image/jpeg" "image/png" "image/gif") .MediaType.Type -}}
+      {{- $dimensions = dict "Width" .Width "Height" .Height -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if and (not $dimensions) (hasPrefix $url.Path "/") -}}
+    {{- range slice "content" "static" -}}
+      {{- $file := path.Join . $url.Path -}}
+      {{- if and (not $dimensions) (fileExists $file) (in (slice ".jpg" ".jpeg" ".png" ".gif") (lower (path.Ext $file))) -}}
+        {{- $dimensions = imageConfig $file -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if .Title }}
+  <figure>
+{{- end }}
+    <img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" loading="{{ if eq .Ordinal 0 }}eager{{ else }}lazy{{ end }}"{{ with $dimensions }} width="{{ .Width }}" height="{{ .Height }}"{{ end }}>
+{{- if .Title }}
+    <center><figcaption>{{ .Title }}</figcaption></center>
+  </figure>
+{{- end }}
