@@ -1,11 +1,10 @@
 {{ with .Site.Params.utterances }}
 <hr>
-<script src="https://utteranc.es/client.js"
-    repo="{{ .repo }}"
-    issue-term="{{ .issue_term }}"
-    theme="{{ .theme }}"
-    crossorigin="{{ .crossorigin }}"
-    async>
-</script>
+<div id="post-comments" style="min-height:300px"
+    data-repo="{{ .repo }}"
+    data-issue-term="{{ .issue_term }}"
+    data-theme="{{ .theme }}"
+    data-crossorigin="{{ .crossorigin }}"></div>
+<script defer src="{{ "js/post-comments.js" | relURL }}"></script>
 {{ end }}
 {{ partial "comments.html" . }}
