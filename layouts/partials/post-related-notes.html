@@ -1,8 +1,11 @@
+{{ $notes := where .Site.RegularPages "Type" "notes" }}
+{{ $related := ($notes.Related .) | first 3 }}
 <hr>
 <div class="post-related-notes">
     <h2>See Also</h2>
-    {{ $related := (where (.Site.RegularPages.Related .) "Type" "notes") | first 3 }}
     {{ range $related }}
     {{ partial "related.html" . }}
+    {{ else }}
+    <p><a href="{{ "tags/" | relLangURL }}">探索其他主題的文章 &rarr;</a></p>
     {{ end }}
 </div>

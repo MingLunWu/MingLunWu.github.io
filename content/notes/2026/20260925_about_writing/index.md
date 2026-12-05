@@ -4,8 +4,7 @@ author: MingLun Allen Wu
 date: 2026-09-25
 draft: false
 tags:
-  - thought
-  - reflection
+  - Writing
 categories:
   - reflection
 summary: "七年來的寫作旅程，帶給我什麼樣的影響與反思"

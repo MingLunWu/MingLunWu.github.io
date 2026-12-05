@@ -4,7 +4,7 @@ author: MingLun Allen Wu
 date: 2026-10-26
 draft: false
 tags:
-  - thought
+  - Writing
 categories:
   - reflection
 summary: "從松浦彌太郎的隨筆觀念重新思考自己的寫作習慣，試著放下對字數的執著，把真正想說的事情好好說完"

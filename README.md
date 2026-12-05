@@ -4,8 +4,6 @@ This repository contains the Hugo source for [minglunwu.com](https://minglunwu.c
 
 ## Collaboration
 
-- [AGENTS.md](./AGENTS.md): 協作規則與驗證要求。
-- [PROGRESS.md](./PROGRESS.md): 目前進度、驗證紀錄與交接資訊。
 - [BACKLOG.md](./BACKLOG.md): 重構與版面優化候選工作。
 
 ## Local development
@@ -94,3 +92,24 @@ Sidebar structure is overridden locally in `layouts/partials/sidebar.html` and s
 2. `layouts/partials/sidebar-links.html`
 3. `layouts/partials/sidebar-featured-tags.html`
 4. `layouts/partials/sidebar-friends.html`
+
+## Tags and related articles
+
+Active article tags use the 16 topics defined on [the tags page](content/tags/_index.md).
+Use one or two tags for the main subjects; mixed-topic articles may use up to three.
+Use `AI` for generative AI and collaboration, `Machine Learning` for model/data work;
+use `Obsidian` for tool-specific content and `Knowledge Management` for general methods.
+Avoid format labels such as `Tool`, `thought`, `Note` and `Book`. Categories retain their
+existing role as series/navigation entries.
+
+See Also matches shared tags and shows up to three other notes. With no matches, it
+keeps a link to explore other topics. Legacy tag aliases are maintained in the tag
+`_index.md` files; broad retired tags lead to the tags overview.
+
+Verify with `python3 tests/check_related.py` (or pass the Hugo binary path).
+
+For a clean production build, validate tag coverage and legacy redirects with
+`python3 tests/check_tags.py /path/to/public`. This check expects published repository
+content; untracked local notes and ignored templates may still use old tags.
+Aliases preserve canonical legacy tag URLs and actual numbered pages; old automatic
+`/page/1/` aliases and retired tag-specific RSS feeds are not migrated.

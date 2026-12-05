@@ -2,8 +2,8 @@
 title: "給自己一個禮拜，好好做自己"
 author: MingLun Allen Wu
 date: 2026-08-15
-tags: 
-    - Thought
+tags:
+  - Self Exploration
 categories: "Reflection"
 summary: "休息一個禮拜，重新練習分辨探索自我價值的來源"
 slug: "gap-week"

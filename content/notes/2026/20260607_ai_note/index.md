@@ -2,9 +2,9 @@
 title: "我的 AI 入門筆記：先建立地圖，再累積手感"
 author: MingLun Allen Wu
 date: 2026-06-07
-tags: 
-    - Career
-    - Thought
+tags:
+  - AI
+  - Knowledge Management
 categories: "Reflection"
 summary: "面對不斷冒出的 AI 新名詞與工具，初學者不必急著追上所有東西，可以先建立理解地圖，再透過 Pair Programming 慢慢累積自己的協作方式。"
 slug: "my-ai-learning-notes"

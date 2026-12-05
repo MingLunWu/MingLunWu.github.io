@@ -4,9 +4,8 @@ author: MingLun Allen Wu
 date: 2026-03-27
 draft: false
 tags:
-  - thought
-  - personal
-  - reflection
+  - Self Exploration
+  - Career
 categories:
   - reflection
 summary: "從高中選科系到出社會，我慢慢體會到：自我理解，往往是在一次次選擇裡長出來的。"

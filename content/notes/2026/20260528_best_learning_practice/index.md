@@ -2,9 +2,8 @@
 title: "Best Practice 不見得是 Best Learning Practice"
 author: MingLun Allen Wu
 date: 2026-05-28
-tags: 
-    - Career
-    - Thought
+tags:
+  - Knowledge Management
 categories: "Reflection"
 summary: "學習不一定要從最完整的 Best Practice 開始，有時候先找到一個足夠靠近自己、能開始理解與修正的位置，才是當下最適合的練習。"
 slug: "best-learning-practice"

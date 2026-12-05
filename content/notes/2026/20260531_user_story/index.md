@@ -2,9 +2,8 @@
 title: "所以 User Story 到底 Story 在哪？ - 淺談 User Story"
 author: MingLun Allen Wu
 date: 2026-05-31
-tags: 
-    - Career
-    - Thought
+tags:
+  - Product Thinking
 categories: "Reflection"
 summary: "User Story 不只是把工作套進 Template，而是透過足夠的 Context，把問題說成團隊能夠共同理解、判斷與校準的樣子。"
 slug: "user-story-context"

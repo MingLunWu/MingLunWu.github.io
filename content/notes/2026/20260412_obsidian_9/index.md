@@ -2,9 +2,9 @@
 title: "Obsidian 入坑指南 #9 - 把 Obsidian 變成順手的寫作空間"
 author: MingLun Allen Wu
 date: 2026-04-12
-tags: 
-    - Note
-    - Tool
+tags:
+  - Obsidian
+  - Writing
 categories: "Obsidian"
 summary: "分享幾個我常用的 `Obsidian` Plugin，讓筆記與寫作空間更順手，也更適合長時間使用。"
 slug: "obsidian_9"

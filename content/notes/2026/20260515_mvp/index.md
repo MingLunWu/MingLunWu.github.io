@@ -2,9 +2,8 @@
 title: "重新理解 MVP：做出來，不代表有用"
 author: MingLun Allen Wu
 date: 2026-05-15
-tags: 
-    - Career
-    - Thought
+tags:
+  - Product Thinking
 categories: "Reflection"
 summary: "重新理解 MVP，不只是做出一個能跑的版本，而是用最低成本驗證產品假設，確認它是否真的能帶來期待中的改變。"
 slug: "rethinking-mvp"

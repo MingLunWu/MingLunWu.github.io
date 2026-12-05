@@ -4,7 +4,8 @@ author: MingLun Allen Wu
 date: 2026-11-03
 draft: false
 tags:
-  - thought
+  - AI
+  - Productivity
 categories:
   - reflection
 summary: "從 Ruddy 老師的分享檢視 Agentic 時代帶來的必然性多工與破局之道"

@@ -4,7 +4,8 @@ author: MingLun Allen Wu
 date: 2026-12-04
 draft: false
 tags:
-  - thought
+  - Career
+  - Communication
 categories:
   - reflection
 summary: "帶著自我復盤與問題和主管交流，讓 Performance Review 成為理解自己、獲得具體回饋的一場對話。"
