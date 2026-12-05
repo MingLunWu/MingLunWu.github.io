@@ -313,3 +313,14 @@ article .post-container blockquote blockquote {
     font-size: 1.18em;
   }
 }
+
+.intro-header .post-heading h1 {
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .intro-header .post-heading h1 {
+    font-size: 46px;
+  }
+}
