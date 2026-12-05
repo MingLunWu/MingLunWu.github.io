@@ -7,8 +7,7 @@
 <span class="icon-bar"></span>
 <span class="icon-bar"></span>
 <span class="icon-bar"></span></button>
-<a class="navbar-brand" href="/">Byte and Ink</a></div><div id="huxblog_navbar"><div class="navbar-collapse"><ul class="nav navbar-nav navbar-right"><li><a href="/">All Posts</a></li><li><a href="/categories/obsidian/">obsidian</a></li><li><a href="/categories/reading-with-ml/">reading-with-ml</a></li><li><a href="/categories/reflection/">reflection</a></li><li><a href="/archive/">ARCHIVE</a></li><li><a href="/about/">ABOUT</a></li><li><a href="/search"><i class="fa fa-search"></i></a></li></ul></div></div></div></nav><script>var $body=document.body,$toggle=document.querySelector(".navbar-toggle"),$navbar=document.querySelector("#huxblog_navbar"),$collapse=document.querySelector(".navbar-collapse");$toggle.addEventListener("click",handleMagic);function handleMagic(){$navbar.className.indexOf("in")>0?($navbar.className=" ",setTimeout(function(){$navbar.className.indexOf("in")<0&&($collapse.style.height="0px")},400)):($collapse.style.height="auto",$navbar.className+=" in")}</script><style type="text/css">header.intro-header{background-image:url(https://images.unsplash.com/photo-1501619757722-90657a99803b?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80)}.utterances{max-width:100%}</style><header class="intro-header"><div class="container"><div class="row"><div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1"><div class="post-heading"><div class="tags"><a class="tag" href="/tags/docker" title="Docker">Docker</a>
-<a class="tag" href="/tags/mongodb" title="MongoDB">MongoDB</a></div><h1>使用Docker，快速佈建MongoDB + Mongo Express</h1><h2 class="subheading"></h2><span class="meta">Posted by
+<a class="navbar-brand" href="/">Byte and Ink</a></div><div id="huxblog_navbar"><div class="navbar-collapse"><ul class="nav navbar-nav navbar-right"><li><a href="/">All Posts</a></li><li><a href="/categories/obsidian/">obsidian</a></li><li><a href="/categories/reading-with-ml/">reading-with-ml</a></li><li><a href="/categories/reflection/">reflection</a></li><li><a href="/archive/">ARCHIVE</a></li><li><a href="/about/">ABOUT</a></li><li><a href="/search"><i class="fa fa-search"></i></a></li></ul></div></div></div></nav><script>var $body=document.body,$toggle=document.querySelector(".navbar-toggle"),$navbar=document.querySelector("#huxblog_navbar"),$collapse=document.querySelector(".navbar-collapse");$toggle.addEventListener("click",handleMagic);function handleMagic(){$navbar.className.indexOf("in")>0?($navbar.className=" ",setTimeout(function(){$navbar.className.indexOf("in")<0&&($collapse.style.height="0px")},400)):($collapse.style.height="auto",$navbar.className+=" in")}</script><style type="text/css">header.intro-header{background-image:url(https://images.unsplash.com/photo-1501619757722-90657a99803b?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80)}.utterances{max-width:100%}</style><header class="intro-header"><div class="container"><div class="row"><div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1"><div class="post-heading"><div class="tags"><a class="tag" href="/tags/devops" title="DevOps">DevOps</a></div><h1>使用Docker，快速佈建MongoDB + Mongo Express</h1><h2 class="subheading"></h2><span class="meta">Posted by
 MingLun Allen Wu
 on
 Wednesday, January 6, 2021</span></div></div></div></div></header><article><div class="container"><div class="row"><div class="col-lg-8 col-lg-offset-2
@@ -50,29 +49,30 @@ post-container"><h1 id="前言">前言</h1><p>最近工作時，需要寫爬蟲�
 </span></span><span style="display:flex"><span>mongo-express:latest <span style="color:#6272a4"># 此 Container 要使用的 Docker Image</span>
 </span></span></code></pre></div><p>執行成功後，此時在瀏覽器輸入 <code>127.0.0.1:8081</code> ，應該就會跳出登入頁面，輸入剛剛設定的環境變數 <code>ME_CONFIG_BASICAUTH_USERNAME</code> 及 <code>ME_CONFIG_BASICAUTH_PASSWORD</code> 後，就能進入 <code>Mongo Express</code> 的頁面:</p><p><img src="https://camo.githubusercontent.com/bf9f84dbe8904f11cf1feee1257c384fc370f74b91aec78a27109466938c5676/687474703a2f2f692e696d6775722e636f6d2f58695968626c412e706e67" alt="img" loading="eager"></p><p>能夠透過這個頁面進行基本的:</p><ul><li>Database 創建</li><li>Collection 創建</li><li>Query 指令</li><li>確認 Data Schema</li></ul><h1 id="結語">結語</h1><p>透過 <code>Docker</code> 能夠在主機上快速的部署 <code>MongoDB</code>，不需要過多時間進行設定及安裝。</p><p>搭配 <code>Mongo Express</code> 能夠在三到五分鐘內建立好一套具有GUI的的完整資料庫！</p><p>祝大家都能快樂採芒果～</p><hr><ul class="pager"><li class="previous"><a href="/notes/2020/gitlab-ci-cd.html/" data-toggle="tooltip" data-placement="top" title="進職場學到的Git - (1) Gitlab CI/CD">&larr;
 Previous Post</a></li><li class="next"><a href="/notes/2021/fast_api_note_1.html/" data-toggle="tooltip" data-placement="top" title="Fast API 入門筆記 (一) - 基本介紹">Next
-Post &rarr;</a></li></ul><hr><div class="post-related-notes"><h2>See Also</h2></div><hr><div id="post-comments" style="min-height:300px" data-repo="MingLunWu/MingLunWu.github.io" data-issue-term="title" data-theme="github-light" data-crossorigin="anonymous"></div><script defer src="/js/post-comments.js"></script><hr><iframe src="https://minglunwu.substack.com/embed" loading="lazy" width="100%" height="320" style="border:1px solid #eee;background:#fff" frameborder="0" scrolling="no"></iframe></div><div class="col-lg-2 col-lg-offset-0
+Post &rarr;</a></li></ul><hr><div class="post-related-notes"><h2>See Also</h2><div class="card"><div class="card-content" style="padding:2px"><a class="title is-5" href="https://minglunwu.com/notes/2025/devopsmeetup.html/">DevOps Taiwan Meetup #72 - Policy as Code</a>
+<span class="heading"><time>(October 30, 2025)</time></span></div></div><div class="card"><div class="card-content" style="padding:2px"><a class="title is-5" href="https://minglunwu.com/notes/2025/kubecon-jp-2025-notes.html/">KubeCon JP 雜記：關於技術、人與城市的對話</a>
+<span class="heading"><time>(July 31, 2025)</time></span></div></div><div class="card"><div class="card-content" style="padding:2px"><a class="title is-5" href="https://minglunwu.com/notes/2024/gcp_iam.html/">【GCP 筆記】- IAM 概覽及元件介紹</a>
+<span class="heading"><time>(October 6, 2024)</time></span></div></div></div><hr><div id="post-comments" style="min-height:300px" data-repo="MingLunWu/MingLunWu.github.io" data-issue-term="title" data-theme="github-light" data-crossorigin="anonymous"></div><script defer src="/js/post-comments.js"></script><hr><iframe src="https://minglunwu.substack.com/embed" loading="lazy" width="100%" height="320" style="border:1px solid #eee;background:#fff" frameborder="0" scrolling="no"></iframe></div><div class="col-lg-2 col-lg-offset-0
 visible-lg-block
 sidebar-container
 catalog-container"><div class="side-catalog"><hr class="hidden-sm hidden-xs"><h5><a class="catalog-toggle" href="#">CATALOG</a></h5><ul class="catalog-body"></ul></div></div><div class="col-lg-8 col-lg-offset-2
 col-md-10 col-md-offset-1
-sidebar-container"><section><hr class="hidden-sm hidden-xs"><h5><a href="/tags/">FEATURED TAGS</a></h5><div class="tags"><a href="/tags/ansible" title="ansible">ansible</a>
-<a href="/tags/book" title="book">book</a>
+sidebar-container"><section><hr class="hidden-sm hidden-xs"><h5><a href="/tags/">FEATURED TAGS</a></h5><div class="tags"><a href="/tags/ai" title="ai">ai</a>
 <a href="/tags/career" title="career">career</a>
-<a href="/tags/cloud" title="cloud">cloud</a>
-<a href="/tags/code" title="code">code</a>
-<a href="/tags/concept" title="concept">concept</a>
-<a href="/tags/fast-api" title="fast-api">fast-api</a>
-<a href="/tags/fast-api-tutorial" title="fast-api-tutorial">fast-api-tutorial</a>
-<a href="/tags/music" title="music">music</a>
-<a href="/tags/note" title="note">note</a>
-<a href="/tags/personal" title="personal">personal</a>
-<a href="/tags/pytest-101" title="pytest-101">pytest-101</a>
+<a href="/tags/code-review" title="code-review">code-review</a>
+<a href="/tags/communication" title="communication">communication</a>
+<a href="/tags/devops" title="devops">devops</a>
+<a href="/tags/knowledge-management" title="knowledge-management">knowledge-management</a>
+<a href="/tags/machine-learning" title="machine-learning">machine-learning</a>
+<a href="/tags/obsidian" title="obsidian">obsidian</a>
+<a href="/tags/product-thinking" title="product-thinking">product-thinking</a>
+<a href="/tags/productivity" title="productivity">productivity</a>
 <a href="/tags/python" title="python">python</a>
-<a href="/tags/reflection" title="reflection">reflection</a>
-<a href="/tags/test" title="test">test</a>
-<a href="/tags/thought" title="thought">thought</a>
-<a href="/tags/tool" title="tool">tool</a>
-<a href="/tags/wsgi" title="wsgi">wsgi</a></div></section></div></div></div></article><footer><div class="container"><div class="row"><div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1"><ul class="list-inline text-center"><li><a href="mailto:alen6997535@gmail.com"><span class="fa-stack fa-lg"><i class="fas fa-circle fa-stack-2x"></i>
+<a href="/tags/security" title="security">security</a>
+<a href="/tags/self-exploration" title="self-exploration">self-exploration</a>
+<a href="/tags/testing" title="testing">testing</a>
+<a href="/tags/web-development" title="web-development">web-development</a>
+<a href="/tags/writing" title="writing">writing</a></div></section></div></div></div></article><footer><div class="container"><div class="row"><div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1"><ul class="list-inline text-center"><li><a href="mailto:alen6997535@gmail.com"><span class="fa-stack fa-lg"><i class="fas fa-circle fa-stack-2x"></i>
 <i class="fas fa-envelope fa-stack-1x fa-inverse"></i></span></a></li><li><a target="_blank" href="https://github.com/minglunwu"><span class="fa-stack fa-lg"><i class="fas fa-circle fa-stack-2x"></i>
 <i class="fab fa-github fa-stack-1x fa-inverse"></i></span></a></li><li><a target="_blank" href="https://www.linkedin.com/in/ming-lun-wu-637020142/"><span class="fa-stack fa-lg"><i class="fas fa-circle fa-stack-2x"></i>
 <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i></span></a></li><li><a target="_blank" href="https://medium.com/@minglun-wu"><span class="fa-stack fa-lg"><i class="fas fa-circle fa-stack-2x"></i>

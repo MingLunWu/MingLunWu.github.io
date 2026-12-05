@@ -7,7 +7,7 @@
 <span class="icon-bar"></span>
 <span class="icon-bar"></span>
 <span class="icon-bar"></span></button>
-<a class="navbar-brand" href="/">Byte and Ink</a></div><div id="huxblog_navbar"><div class="navbar-collapse"><ul class="nav navbar-nav navbar-right"><li><a href="/">All Posts</a></li><li><a href="/categories/obsidian/">obsidian</a></li><li><a href="/categories/reading-with-ml/">reading-with-ml</a></li><li><a href="/categories/reflection/">reflection</a></li><li><a href="/archive/">ARCHIVE</a></li><li><a href="/about/">ABOUT</a></li><li><a href="/search"><i class="fa fa-search"></i></a></li></ul></div></div></div></nav><script>var $body=document.body,$toggle=document.querySelector(".navbar-toggle"),$navbar=document.querySelector("#huxblog_navbar"),$collapse=document.querySelector(".navbar-collapse");$toggle.addEventListener("click",handleMagic);function handleMagic(){$navbar.className.indexOf("in")>0?($navbar.className=" ",setTimeout(function(){$navbar.className.indexOf("in")<0&&($collapse.style.height="0px")},400)):($collapse.style.height="auto",$navbar.className+=" in")}</script><style type="text/css">header.intro-header{background-image:url(/images/20250912/background.jpeg)}.utterances{max-width:100%}</style><header class="intro-header"><div class="container"><div class="row"><div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1"><div class="post-heading"><div class="tags"><a class="tag" href="/tags/concept" title="concept">concept</a></div><h1>一個故事，搞懂 OAuth 2.0 與 OIDC</h1><h2 class="subheading"></h2><span class="meta">Posted by
+<a class="navbar-brand" href="/">Byte and Ink</a></div><div id="huxblog_navbar"><div class="navbar-collapse"><ul class="nav navbar-nav navbar-right"><li><a href="/">All Posts</a></li><li><a href="/categories/obsidian/">obsidian</a></li><li><a href="/categories/reading-with-ml/">reading-with-ml</a></li><li><a href="/categories/reflection/">reflection</a></li><li><a href="/archive/">ARCHIVE</a></li><li><a href="/about/">ABOUT</a></li><li><a href="/search"><i class="fa fa-search"></i></a></li></ul></div></div></div></nav><script>var $body=document.body,$toggle=document.querySelector(".navbar-toggle"),$navbar=document.querySelector("#huxblog_navbar"),$collapse=document.querySelector(".navbar-collapse");$toggle.addEventListener("click",handleMagic);function handleMagic(){$navbar.className.indexOf("in")>0?($navbar.className=" ",setTimeout(function(){$navbar.className.indexOf("in")<0&&($collapse.style.height="0px")},400)):($collapse.style.height="auto",$navbar.className+=" in")}</script><style type="text/css">header.intro-header{background-image:url(/images/20250912/background.jpeg)}.utterances{max-width:100%}</style><header class="intro-header"><div class="container"><div class="row"><div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1"><div class="post-heading"><div class="tags"><a class="tag" href="/tags/security" title="Security">Security</a></div><h1>一個故事，搞懂 OAuth 2.0 與 OIDC</h1><h2 class="subheading"></h2><span class="meta">Posted by
 MingLun Allen Wu
 on
 Friday, September 26, 2025</span></div></div></div></div></header><article><div class="container"><div class="row"><div class="col-lg-8 col-lg-offset-2
@@ -27,31 +27,27 @@ post-container"><h2 id="前言為什麼研究-oauth-20-和-oidc-">前言：為�
 只是把「使用者登入」換成「Workload 之間的信任交換」，背後仍是 <code>OAuth 2.0</code> / <code>OIDC</code> 的精神在運作。</p><p>關於 WIF 的內容，留待下篇筆記。</p><hr><h2 id="reference--credit">Reference & Credit</h2><p>如果你想更深入理解 <code>OAuth 2.0</code> 與 <code>OIDC</code>，我強烈推薦這支影片：</p><iframe width="560" height="315" src="https://www.youtube.com/embed/996OiexHze0?si=nbjlEDW7Cva29GNo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>影片長約一小時，但講解得非常完整、清楚。</p><p>這篇筆記的靈感和部分理解也受到它的啟發。</p><hr><h2 id="結語">結語</h2><p>希望今天這篇分享能幫助你更快了解 <code>OAuth 2.0</code> 及 <code>OIDC</code> 的核心概念。</p><p>謝謝你的閱讀，我們下次見。</p><hr><h2 id="about-byte--ink">About Byte & Ink</h2><p>我會定期在部落格分享不同主題的文章，目前包含：</p><ul><li><a href="https://minglunwu.com/tags/career/">職涯心得</a></li><li><a href="https://minglunwu.com/categories/reflection/">個人成長</a></li><li><a href="http://minglunwu.com/categories/obsidian/">筆記軟體 - Obsidian 教學</a></li><li>技術相關 (<code>K8S</code>, <code>DevOps</code>, <code>軟體測試</code>&mldr;)</li></ul><p>如果你覺得內容有幫助，歡迎你<a href="https://minglunwu.substack.com/subscribe">點此</a>訂閱我的文章，你的訂閱會帶給我更多動力，持續分享有意義的內容！</p><hr><ul class="pager"><li class="previous"><a href="/notes/2025/code_review_2.html/" data-toggle="tooltip" data-placement="top" title="成為更重視 Code Review 的團隊">&larr;
 Previous Post</a></li><li class="next"><a href="/notes/2025/devopsmeetup.html/" data-toggle="tooltip" data-placement="top" title="DevOps Taiwan Meetup #72 - Policy as Code">Next
 Post &rarr;</a></li></ul><hr><div class="post-related-notes"><h2>See Also</h2><div class="card"><div class="card-content" style="padding:2px"><a class="title is-5" href="https://minglunwu.com/notes/2024/gcp_iam.html/">【GCP 筆記】- IAM 概覽及元件介紹</a>
-<span class="heading"><time>(October 6, 2024)</time></span></div></div><div class="card"><div class="card-content" style="padding:2px"><a class="title is-5" href="https://minglunwu.com/notes/2024/documentation_system_2.html/">我也想好好寫文件 - Documentation System 的具體寫作指引</a>
-<span class="heading"><time>(October 2, 2024)</time></span></div></div><div class="card"><div class="card-content" style="padding:2px"><a class="title is-5" href="https://minglunwu.com/notes/2024/documentation_system.html/">拜託你看看文件好不好?? - 淺談 Documentation System</a>
-<span class="heading"><time>(September 28, 2024)</time></span></div></div></div><hr><div id="post-comments" style="min-height:300px" data-repo="MingLunWu/MingLunWu.github.io" data-issue-term="title" data-theme="github-light" data-crossorigin="anonymous"></div><script defer src="/js/post-comments.js"></script><hr><iframe src="https://minglunwu.substack.com/embed" loading="lazy" width="100%" height="320" style="border:1px solid #eee;background:#fff" frameborder="0" scrolling="no"></iframe></div><div class="col-lg-2 col-lg-offset-0
+<span class="heading"><time>(October 6, 2024)</time></span></div></div></div><hr><div id="post-comments" style="min-height:300px" data-repo="MingLunWu/MingLunWu.github.io" data-issue-term="title" data-theme="github-light" data-crossorigin="anonymous"></div><script defer src="/js/post-comments.js"></script><hr><iframe src="https://minglunwu.substack.com/embed" loading="lazy" width="100%" height="320" style="border:1px solid #eee;background:#fff" frameborder="0" scrolling="no"></iframe></div><div class="col-lg-2 col-lg-offset-0
 visible-lg-block
 sidebar-container
 catalog-container"><div class="side-catalog"><hr class="hidden-sm hidden-xs"><h5><a class="catalog-toggle" href="#">CATALOG</a></h5><ul class="catalog-body"></ul></div></div><div class="col-lg-8 col-lg-offset-2
 col-md-10 col-md-offset-1
-sidebar-container"><section><hr class="hidden-sm hidden-xs"><h5><a href="/tags/">FEATURED TAGS</a></h5><div class="tags"><a href="/tags/ansible" title="ansible">ansible</a>
-<a href="/tags/book" title="book">book</a>
+sidebar-container"><section><hr class="hidden-sm hidden-xs"><h5><a href="/tags/">FEATURED TAGS</a></h5><div class="tags"><a href="/tags/ai" title="ai">ai</a>
 <a href="/tags/career" title="career">career</a>
-<a href="/tags/cloud" title="cloud">cloud</a>
-<a href="/tags/code" title="code">code</a>
-<a href="/tags/concept" title="concept">concept</a>
-<a href="/tags/fast-api" title="fast-api">fast-api</a>
-<a href="/tags/fast-api-tutorial" title="fast-api-tutorial">fast-api-tutorial</a>
-<a href="/tags/music" title="music">music</a>
-<a href="/tags/note" title="note">note</a>
-<a href="/tags/personal" title="personal">personal</a>
-<a href="/tags/pytest-101" title="pytest-101">pytest-101</a>
+<a href="/tags/code-review" title="code-review">code-review</a>
+<a href="/tags/communication" title="communication">communication</a>
+<a href="/tags/devops" title="devops">devops</a>
+<a href="/tags/knowledge-management" title="knowledge-management">knowledge-management</a>
+<a href="/tags/machine-learning" title="machine-learning">machine-learning</a>
+<a href="/tags/obsidian" title="obsidian">obsidian</a>
+<a href="/tags/product-thinking" title="product-thinking">product-thinking</a>
+<a href="/tags/productivity" title="productivity">productivity</a>
 <a href="/tags/python" title="python">python</a>
-<a href="/tags/reflection" title="reflection">reflection</a>
-<a href="/tags/test" title="test">test</a>
-<a href="/tags/thought" title="thought">thought</a>
-<a href="/tags/tool" title="tool">tool</a>
-<a href="/tags/wsgi" title="wsgi">wsgi</a></div></section></div></div></div></article><footer><div class="container"><div class="row"><div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1"><ul class="list-inline text-center"><li><a href="mailto:alen6997535@gmail.com"><span class="fa-stack fa-lg"><i class="fas fa-circle fa-stack-2x"></i>
+<a href="/tags/security" title="security">security</a>
+<a href="/tags/self-exploration" title="self-exploration">self-exploration</a>
+<a href="/tags/testing" title="testing">testing</a>
+<a href="/tags/web-development" title="web-development">web-development</a>
+<a href="/tags/writing" title="writing">writing</a></div></section></div></div></div></article><footer><div class="container"><div class="row"><div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1"><ul class="list-inline text-center"><li><a href="mailto:alen6997535@gmail.com"><span class="fa-stack fa-lg"><i class="fas fa-circle fa-stack-2x"></i>
 <i class="fas fa-envelope fa-stack-1x fa-inverse"></i></span></a></li><li><a target="_blank" href="https://github.com/minglunwu"><span class="fa-stack fa-lg"><i class="fas fa-circle fa-stack-2x"></i>
 <i class="fab fa-github fa-stack-1x fa-inverse"></i></span></a></li><li><a target="_blank" href="https://www.linkedin.com/in/ming-lun-wu-637020142/"><span class="fa-stack fa-lg"><i class="fas fa-circle fa-stack-2x"></i>
 <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i></span></a></li><li><a target="_blank" href="https://medium.com/@minglun-wu"><span class="fa-stack fa-lg"><i class="fas fa-circle fa-stack-2x"></i>
