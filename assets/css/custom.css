@@ -276,11 +276,13 @@ article .post-container li {
 }
 
 article .post-container blockquote {
+  font-size: 1.28em;
   font-style: normal;
 }
 
 article .post-container blockquote p,
 article .post-container blockquote li {
+  font-size: inherit;
   font-weight: 700;
 }
 
@@ -297,4 +299,14 @@ article .post-container b {
 .post-container li li,
 .post-container li p {
   font-size: inherit;
+}
+
+article .post-container blockquote blockquote {
+  font-size: inherit;
+}
+
+@media (max-width: 767px) {
+  article .post-container blockquote {
+    font-size: 1.18em;
+  }
 }
