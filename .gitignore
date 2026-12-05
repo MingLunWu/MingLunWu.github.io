@@ -2,3 +2,8 @@ public/
 output/
 **/.DS_Store
 .hugo_build.lock
+/content/notes/2026/dummy-page-bundle/
+/.vscode/
+/.frontmatter/
+/AGENTS.md
+/PROGRESS.md
