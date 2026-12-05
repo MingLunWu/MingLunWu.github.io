@@ -103,14 +103,13 @@ body {
   border-collapse: separate;
   border-spacing: 0;
   border: 1px solid #e5dfd4;
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
-  background: #fcfaf5;
-  box-shadow: 0 10px 30px rgba(55, 41, 23, 0.04);
+  background: #fdfcf9;
 }
 
 .post-container thead {
-  background: #e8dcc3;
+  background: #f7f5ef;
 }
 
 .post-container th,
@@ -123,6 +122,10 @@ body {
   font-size: 1.16em;
   line-height: 1.75;
   vertical-align: top;
+}
+
+.post-container th + th {
+  border-left: 1px solid #cfc3ad !important;
 }
 
 .post-container th {
