@@ -81,6 +81,7 @@
                 post-container">
 
                 {{ .Content }}
+                {{ partial "post-about.html" . }}
 
                 {{ if .Site.Params.reward }}
                 {{ partial "reward.html" . }}

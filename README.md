@@ -75,6 +75,12 @@ Current article-specific partials:
 1. `layouts/partials/post-related-notes.html`
 2. `layouts/partials/post-comments.html`
 3. `layouts/partials/post-newsletter.html`
+4. `layouts/partials/post-about.html`
+
+「About Byte & Ink」由 `post-about.html` 自動附加在 `notes` 文章正文後，
+新文章不需再複製此段；共用文字與連結統一修改該 partial。
+獨立頁面不顯示，既有 `#about-byte--ink` 錨點保留；RSS 仍使用文章摘要。
+建置後可執行 `python3 tests/check_post_about.py public` 檢查是否重複或套用到其他頁面。
 
 Article-page integrations are configured in `config.toml`:
 

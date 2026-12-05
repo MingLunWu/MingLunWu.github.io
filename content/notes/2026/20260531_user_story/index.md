@@ -154,16 +154,3 @@ Template 也許是一種讓人容易入門的 [Best Learning Practice](https://m
 如果沒有，那它可能只是另一種格式比較漂亮的任務清單。
 
 謝謝你的閱讀，我們下次見。
-
----
-
-## About Byte & Ink
-
-我會定期在部落格分享不同主題的文章，目前包含：
-
-+ [職涯心得](https://minglunwu.com/tags/career/)
-+ [個人成長](https://minglunwu.com/categories/reflection/)
-+ [筆記軟體 - Obsidian 教學](http://minglunwu.com/categories/obsidian/)
-+ 技術相關 (`K8S`, `DevOps`, `軟體測試`...)
-
-如果你覺得內容有幫助，歡迎你[點此](https://minglunwu.substack.com/subscribe)訂閱我的文章，你的訂閱會帶給我更多動力，持續分享有意義的內容！
