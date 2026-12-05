@@ -2,7 +2,27 @@
 
 This repository contains the Hugo source for [minglunwu.com](https://minglunwu.com).
 
+## Collaboration
+
+- [AGENTS.md](./AGENTS.md): 協作規則與驗證要求。
+- [PROGRESS.md](./PROGRESS.md): 目前進度、驗證紀錄與交接資訊。
+- [BACKLOG.md](./BACKLOG.md): 重構與版面優化候選工作。
+
 ## Local development
+
+Use Hugo **0.110.0**, matching `.hugo-version` and the pinned version in
+`.github/workflows/gh-pages.yml`. Before previewing or building, check `hugo version`.
+If your system Hugo differs, install the matching binary from the
+[Hugo 0.110.0 release](https://github.com/gohugoio/hugo/releases/tag/v0.110.0)
+outside this repository and put its directory first in your shell's `PATH`.
+The version file records the required version; it does not switch binaries automatically.
+When changing versions, update both pins and verify URLs, RSS and Algolia output.
+
+For a fresh checkout, initialize the pinned theme:
+
+```bash
+git submodule update --init --recursive
+```
 
 Preview the site locally:
 
@@ -17,6 +37,15 @@ hugo --minify
 ```
 
 `public/` is a generated build artifact and should not be committed.
+
+Verify Markdown image loading and local image dimensions:
+
+```bash
+python3 tests/check_image_loading.py
+```
+
+The image render hook keeps the first Markdown image eager and lazy-loads later images.
+It reads JPEG/PNG/GIF dimensions from page bundles and local files under `content/` or `static/`, including URLs pointing to the site's own host. External images keep their URLs without a build-time fetch.
 
 ## Deployment
 
@@ -53,6 +82,11 @@ Article-page integrations are configured in `config.toml`:
 
 1. `params.utterances`
 2. `params.newsletter`
+
+Utterances loads automatically within 600px of the comment section using
+`static/js/post-comments.js`. Browsers without IntersectionObserver load it immediately.
+The existing repository and issue mapping remain configured in `params.utterances`.
+Verify the loader with `node tests/check_comment_loading.js`.
 
 Sidebar structure is overridden locally in `layouts/partials/sidebar.html` and split into:
 
