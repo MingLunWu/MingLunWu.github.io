@@ -234,3 +234,38 @@ body {
     font-size: 1em;
   }
 }
+
+/* Keep the homepage reading hierarchy separate from article typography. */
+.home-post-list .post-content-preview,
+.home-post-list .post-subtitle {
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #666;
+}
+
+.home-post-list .post-content-preview strong,
+.home-post-list .post-content-preview b {
+  font-weight: inherit;
+  color: inherit;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.home-post-list .post-preview > .post-meta {
+  text-align: right;
+  font-family: inherit;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  color: #767676;
+}
+
+@media (max-width: 767px) {
+  .home-post-list .post-content-preview,
+  .home-post-list .post-subtitle {
+    font-size: 16px;
+  }
+}
