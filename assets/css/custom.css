@@ -269,3 +269,23 @@ body {
     font-size: 16px;
   }
 }
+
+article .post-container p,
+article .post-container li {
+  font-weight: 500;
+}
+
+article .post-container blockquote p,
+article .post-container blockquote li {
+  font-weight: 700;
+}
+
+article .post-container strong,
+article .post-container b {
+  color: #2d2418;
+  padding: 0 0.12em;
+  border-radius: 0.4em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: rgba(208, 182, 124, 0.22);
+}
