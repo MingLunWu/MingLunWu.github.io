@@ -293,3 +293,8 @@ article .post-container b {
   box-decoration-break: clone;
   background: rgba(208, 182, 124, 0.22);
 }
+
+.post-container li li,
+.post-container li p {
+  font-size: inherit;
+}
