@@ -275,6 +275,10 @@ article .post-container li {
   font-weight: 500;
 }
 
+article .post-container blockquote {
+  font-style: normal;
+}
+
 article .post-container blockquote p,
 article .post-container blockquote li {
   font-weight: 700;
