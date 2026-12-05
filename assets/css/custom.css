@@ -238,9 +238,9 @@ body {
   }
 }
 
-/* Keep the homepage reading hierarchy separate from article typography. */
-.home-post-list .post-content-preview,
-.home-post-list .post-subtitle {
+/* Keep post lists consistent and separate from article typography. */
+.post-list .post-content-preview,
+.post-list .post-subtitle {
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -248,8 +248,8 @@ body {
   color: #666;
 }
 
-.home-post-list .post-content-preview strong,
-.home-post-list .post-content-preview b {
+.post-list .post-content-preview strong,
+.post-list .post-content-preview b {
   font-weight: inherit;
   color: inherit;
   padding: 0;
@@ -257,7 +257,7 @@ body {
   background: none;
 }
 
-.home-post-list .post-preview > .post-meta {
+.post-list .post-preview > .post-meta {
   text-align: right;
   font-family: inherit;
   font-size: 14px;
@@ -267,8 +267,8 @@ body {
 }
 
 @media (max-width: 767px) {
-  .home-post-list .post-content-preview,
-  .home-post-list .post-subtitle {
+  .post-list .post-content-preview,
+  .post-list .post-subtitle {
     font-size: 16px;
   }
 }
